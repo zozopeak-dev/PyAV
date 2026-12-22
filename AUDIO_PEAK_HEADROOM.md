@@ -2,8 +2,13 @@
 
 Inspect a local audio file's decoded **sample peaks**, per channel, against a chosen ceiling and quiet floor. No file is modified. This is not a true-peak, clipping reconstruction, or loudness measurement. Intersample peaks are not estimated.
 
+With an installed PyAV wheel, copy the two example Python files outside the PyAV clone first so the unbuilt `av/` source tree cannot shadow the installed package. From the checked-out branch:
+
 ```sh
-pip install av numpy
+mkdir -p ../audio-peak-example
+cp audio_peak_headroom.py test_audio_peak_headroom.py ../audio-peak-example/
+cd ../audio-peak-example
+python -m pip install av numpy
 python -m unittest -v test_audio_peak_headroom
 python audio_peak_headroom.py mix.mov --ceiling-dbfs -3 --quiet-floor-dbfs -90 --strict
 ```
